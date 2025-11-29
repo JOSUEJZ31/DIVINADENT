@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | Divina Dent</title>
+    <link rel="shortcut icon" href="{% static 'diente.png' %}" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <img src="{% static 'img/divinadentcircular.png' %}" alt="Logo Dental" class="logo">
+            <h1>Consultorio Odontológico</h1>
+            <h2>Divina Dent</h2>
+            <h3>Iniciar Sesión</h3>
+
+
+            <form method="POST" class="login-form">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn-login">Ingresar</button>
+            </form>
+
+            <p class="footer-text">
+                ¿No tienes cuenta? <a href="{% url 'registro' %}">Regístrate aquí</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

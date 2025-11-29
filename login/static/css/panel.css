@@ -1,0 +1,187 @@
+/* ======== VARIABLES DE COLOR - DIVINA DENT ======== */
+:root {
+    --color-primario-oscuro: #6A003A;
+    --color-fondo-tarjeta: #FAD0DD;
+    --color-fondo-caja: #EBC8E1;
+    --color-fondo-boton: #F8B0C8;
+    --color-blanco: #ffffff;
+}
+
+/* ======== FONDO GENERAL ======== */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), 
+                url("../img/home.png") no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ======== SIDEBAR ======== */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, var(--color-primario-oscuro), #b30059);
+    color: var(--color-blanco);
+    display: flex;
+    flex-direction: column;
+    padding: 25px 0;
+    position: fixed;
+    height: 100%;
+    box-shadow: 2px 0 15px rgba(0, 0, 0, 0.25);
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: var(--color-blanco);
+    padding: 15px 25px;
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover,
+.sidebar .active {
+    background: rgba(255, 255, 255, 0.25);
+    border-left: 5px solid var(--color-fondo-boton);
+    font-weight: 600;
+}
+
+/* ======== TOPBAR ======== */
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 250px;
+    right: 0;
+    height: 60px;
+    background: var(--color-fondo-caja);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+}
+
+.user-menu {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.user-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+    border: 2px solid var(--color-primario-oscuro);
+}
+
+.username {
+    font-weight: 600;
+    color: var(--color-primario-oscuro);
+}
+
+/* ======== DROPDOWN ======== */
+.dropdown {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background: var(--color-blanco);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    display: none;
+    flex-direction: column;
+    min-width: 160px;
+    z-index: 20;
+}
+
+.dropdown a {
+    text-decoration: none;
+    color: var(--color-primario-oscuro);
+    padding: 12px 16px;
+    display: block;
+    transition: background 0.3s;
+    font-weight: 500;
+}
+
+.dropdown a:hover {
+    background: var(--color-fondo-tarjeta);
+}
+
+.dropdown.show {
+    display: flex !important;
+}
+
+/* ======== CONTENIDO PRINCIPAL ======== */
+.main-content {
+    margin-left: 250px;
+    margin-top: 80px;
+    padding: 40px;
+}
+
+/* ======== TARJETAS - SIEMPRE HORIZONTALES ======== */
+.dashboard-cards {
+    display: flex;
+    flex-wrap: wrap; /* permite que bajen si NO entran */
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.stat-card {
+    background: var(--color-fondo-tarjeta);
+    width: 250px;
+    padding: 25px 30px;
+    border-radius: 18px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+}
+
+.stat-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-primario-oscuro);
+    margin-bottom: 8px;
+}
+
+.stat-number {
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--color-primario-oscuro);
+}
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 900px) {
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+    
+    .topbar {
+        left: 0;
+    }
+    
+    .dashboard-cards {
+        justify-content: center;
+    }
+    
+    .sidebar {
+        position: absolute;
+        z-index: 30;
+    }
+}

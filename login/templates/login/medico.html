@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Médicos - Divina Dent</title>
+
+    <link rel="stylesheet" href="{% static 'css/medico.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>🦷 Divina Dent</h2>
+        <a href="{% url 'panel' %}">🏠 Inicio</a>
+        <a href="{% url 'reserva' %}">📅 Reservar Cita</a>
+        <a href="{% url 'calendario' %}">📆 Calendario</a>
+        <a href="{% url 'citas_list' %}">📑 Lista de Citas</a>
+        <a href="{% url 'medico' %}" class="active">🩺 Médicos</a>
+        <a href="{% url 'paciente' %}">👤 Pacientes</a>
+        <a href="{% url 'mensajes' %}">💬 Mensajes</a>
+        <a href="{% url 'configuracion' %}">⚙️ Configuración</a>
+        <a href="{% url 'logout' %}">🚪 Cerrar sesión</a>
+    </div>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <div class="user-menu">
+            <img src="{% static 'img/diente.png' %}" class="user-icon">
+            <span class="username">{{ user.username }}</span>
+        </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <div class="main-content">
+
+        <div class="container-dd">
+
+            <h1>Listado de Médicos</h1>
+
+            <!-- BOTÓN AGREGAR MÉDICO -->
+            <a href="{% url 'agregar_medico' %}" class="btn-dd" style="margin-bottom:20px; display:inline-block;">
+                ➕ Agregar Médico
+            </a>
+
+            <!-- TABLA -->
+            <div class="card-dd">
+                <table class="dd-table">
+                    <thead>
+                        <tr>
+                            <th>Médico</th>
+                            <th>Especialidad</th>
+                            <th>CMP</th>
+                            <th>Celular</th>
+                            <th>Correo</th>
+                            <th>Editar</th>
+                            <th>Eliminar</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for m in medicos %}
+                        <tr>
+                            <td>{{ m.nombres }} {{ m.apellidos }}</td>
+                            <td>{{ m.especialidad }}</td>
+                            <td>{{ m.cmp }}</td>
+                            <td>{{ m.celular }}</td>
+                            <td>{{ m.correo }}</td>
+
+                            <td>
+                                <a href="{% url 'editar_medico' m.id %}" class="btn-edit">✏️</a>
+                            </td>
+
+                            <td>
+                                <a href="{% url 'eliminar_medico' m.id %}"
+                                   onclick="return confirm('¿Eliminar médico?');"
+                                   class="btn-delete">🗑️</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="7" style="text-align:center;">No hay médicos registrados.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

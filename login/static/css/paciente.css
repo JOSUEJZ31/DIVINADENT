@@ -1,0 +1,380 @@
+/* ======== VARIABLES DE COLOR - DIVINA DENT ======== */
+:root {
+    --color-primario-oscuro: #6A003A;
+    --color-fondo-tarjeta: #FAD0DD;
+    --color-fondo-caja: #EBC8E1;
+    --color-fondo-boton: #F8B0C8;
+    --color-blanco: #ffffff;
+    --card-padding: 25px;
+}
+
+/* ======== FONDO GENERAL ======== */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)),
+                url("../img/home.png") no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    min-height: 100vh;
+    overflow: auto;
+}
+
+/* ======== SIDEBAR ======== */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, var(--color-primario-oscuro), #b30059);
+    color: var(--color-blanco);
+    display: flex;
+    flex-direction: column;
+    padding: 25px 0;
+    position: fixed;
+    height: 100%;
+    box-shadow: 2px 0 15px rgba(0, 0, 0, 0.25);
+    z-index: 50;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--color-blanco);
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: var(--color-blanco);
+    padding: 15px 25px;
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover, .sidebar a.active {
+    background: rgba(255, 255, 255, 0.12);
+    border-left: 5px solid var(--color-fondo-boton);
+    font-weight: 600;
+}
+
+/* ======== CONTENIDO PRINCIPAL ======== */
+.main-content {
+    margin-left: 250px;
+    margin-top: 10px; /* dejar espacio por topbar */
+    padding: 40px;
+    flex: 1;
+}
+
+/* ======== TOPBAR ======== */
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 250px;
+    right: 0;
+    height: 60px;
+    background: var(--color-fondo-caja);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 45;
+}
+
+/* ======== MENÚ DE USUARIO ======== */
+.user-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.user-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+    border: 2px solid var(--color-primario-oscuro);
+    object-fit: cover;
+    background: var(--color-blanco);
+}
+
+.username {
+    font-weight: 600;
+    color: var(--color-primario-oscuro);
+}
+
+/* ======== MENÚ DESPLEGABLE ======== */
+.dropdown {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background: var(--color-blanco);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    display: none;
+    flex-direction: column;
+    min-width: 160px;
+    z-index: 60;
+}
+
+.dropdown a {
+    text-decoration: none;
+    color: var(--color-primario-oscuro);
+    padding: 12px 16px;
+    display: block;
+    transition: background 0.3s;
+    font-weight: 500;
+}
+
+.dropdown a:hover {
+    background: var(--color-fondo-tarjeta);
+}
+
+/* ======== TARJETAS ======== */
+.card {
+    background: var(--color-fondo-tarjeta);
+    border-radius: 20px;
+    padding: var(--card-padding);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.card p {
+    color: var(--color-primario-oscuro);
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* ======== FORM (basics) ======== */
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--color-primario-oscuro);
+}
+
+/* inputs generales se mantienen estéticos */
+input, textarea, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--color-fondo-caja);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    font-size: 1rem;
+    background-color: var(--color-blanco);
+    transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--color-primario-oscuro);
+    box-shadow: 0 0 8px rgba(106,0,58,0.3);
+    outline: none;
+}
+
+/* botón principal */
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--color-fondo-boton);
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    color: var(--color-blanco);
+}
+
+.btn-login:hover {
+    background-color: var(--color-primario-oscuro);
+    transform: translateY(-2px);
+}
+
+/* ======== TABLE ======== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid var(--color-fondo-caja);
+    text-align: center;
+}
+
+th {
+    background-color: var(--color-fondo-tarjeta);
+    color: var(--color-primario-oscuro);
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: var(--color-fondo-caja);
+}
+
+/* textarea especifico motivo */
+textarea#motivo {
+    height: 120px;
+    resize: vertical;
+}
+
+/* ======== NUEVOS ESTILOS: FORMULARIO EN DOS COLUMNAS ======== */
+
+.form-columns {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+}
+
+/* Si prefieres que la columna izquierda sea un poco más angosta, cambia 1 y 1.2 por otro ratio */
+.form-column {
+    flex: 1;
+    min-width: 0; /* evita overflow en inputs largos */
+}
+
+.form-column h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+    color: var(--color-primario-oscuro);
+    font-weight: 700;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--color-primario-oscuro);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 95%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--color-fondo-caja);
+    background-color: var(--color-blanco);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-group textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+/* ======== BOTONES DE ACCIÓN CON ICONOS (lado derecho, estilo lista) ======== */
+
+.action-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--color-primario-oscuro);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.action-btn svg {
+    display: inline-block;
+    vertical-align: middle;
+    fill: var(--color-primario-oscuro);
+}
+
+.action-btn.save {
+    background: linear-gradient(90deg, var(--color-fondo-boton), #f7a8bf);
+    color: var(--color-blanco);
+    box-shadow: 0 4px 12px rgba(106,0,58,0.12);
+    border-radius: 12px;
+    padding: 10px 16px;
+}
+
+.action-btn.clear {
+    background: transparent;
+    border: 2px solid rgba(106,0,58,0.08);
+    color: var(--color-primario-oscuro);
+}
+
+.action-btn.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-primario-oscuro);
+    text-decoration: none;
+}
+
+/* hover */
+.action-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* ======== RESPONSIVE: en pantallas pequeñas apilar columas ======== */
+@media (max-width: 980px) {
+    .form-columns {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .topbar {
+        left: 0;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        display: none; /* puedes hacer un toggle si quieres un sidebar mobile */
+    }
+}
+
+/* pequeño ajuste para inputs (mantener consistencia visual) */
+input[type="date"], input[type="time"] {
+    padding: 10px 12px;
+    border-radius: 12px;
+}
+
+/* fin del CSS */
+.action-list {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 20px;
+    align-items: center;
+    margin-top: 20px;
+}

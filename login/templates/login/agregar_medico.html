@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregar Médico</title>
+
+    <link rel="stylesheet" href="{% static 'css/medico.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>🦷 Divina Dent</h2>
+    <a href="{% url 'panel' %}">🏠 Inicio</a>
+    <a href="{% url 'reserva' %}">📅 Reservar Cita</a>
+    <a href="{% url 'calendario' %}">📆 Calendario</a>
+    <a href="{% url 'citas_list' %}">📑 Lista de Citas</a>
+    <a href="{% url 'medico' %}" class="active">🩺 Médicos</a>
+    <a href="{% url 'paciente' %}">👤 Pacientes</a>
+    <a href="{% url 'mensajes' %}">💬 Mensajes</a>
+    <a href="{% url 'configuracion' %}">⚙️ Configuración</a>
+    <a href="{% url 'logout' %}">🚪 Cerrar sesión</a>
+</div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+    <div class="user-menu">
+        <img src="{% static 'img/diente.png' %}" class="user-icon">
+        <span class="username">{{ user.username }}</span>
+    </div>
+</header>
+
+<div class="main-content">
+    <div class="container-dd">
+        <h1>Agregar Médico</h1>
+
+        <div class="card-dd">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>Nombres:</label>
+                <input type="text" name="nombres" required class="input-dd">
+
+                <label>Apellidos:</label>
+                <input type="text" name="apellidos" required class="input-dd">
+
+                <label>Especialidad:</label>
+                <input type="text" name="especialidad" required class="input-dd">
+
+                <label>CMP:</label>
+                <input type="text" name="cmp" required class="input-dd">
+
+                <label>Celular:</label>
+                <input type="text" name="celular" class="input-dd">
+
+                <label>Correo:</label>
+                <input type="email" name="correo" class="input-dd">
+
+                <button type="submit" class="btn-dd">
+                    Registrar Médico
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

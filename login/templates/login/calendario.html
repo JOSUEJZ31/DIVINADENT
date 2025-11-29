@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario - Divina Dent</title>
+
+    <!-- FullCalendar -->
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+
+    <!-- Fuente + CSS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="{% static 'css/panel.css' %}">
+    <link rel="stylesheet" href="{% static 'css/calendario.css' %}">
+
+    <style>
+        .legend-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+            margin-bottom: 25px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 500;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .legend-circle {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .legend-red { background-color: #ff4d4d; }
+        .legend-green { background-color: #00cc66; }
+        .legend-blue { background-color: #3399ff; }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>🦷 Divina Dent</h2>
+        <a href="{% url 'panel' %}">🏠 Inicio</a>
+        <a href="{% url 'reserva' %}">📅 Reservar Cita</a>
+        <a href="{% url 'calendario' %}" class="active">📆 Calendario</a>
+        <a href="{% url 'citas_list' %}">📑 Lista de Citas</a>
+        <a href="{% url 'medico' %}">🩺 Médicos</a>
+        <a href="{% url 'paciente' %}">👤 Pacientes</a>
+        <a href="{% url 'mensajes' %}">💬 Mensajes</a>
+        <a href="{% url 'configuracion' %}">⚙️ Configuración</a>
+        <a href="{% url 'logout' %}">🚪 Cerrar sesión</a>
+    </div>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <div class="user-menu" id="userMenu">
+            <img src="{% static 'img/user_icon.png' %}" class="user-icon">
+            <span class="username">{{ user.username }}</span>
+        </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="main-content">
+
+        <h1 style="color: var(--color-primario-oscuro); font-weight: 700;">📅 Calendario de Reservaciones</h1>
+
+        <!-- ⭐ LEYENDA -->
+        <div class="legend-container">
+            <div class="legend-item">
+                <span class="legend-circle legend-green"></span>
+                <span>Reserva confirmada</span>
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-circle legend-blue"></span>
+                <span>Reserva pendiente</span>
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-circle legend-red"></span>
+                <span>Reserva cancelada</span>
+            </div>
+        </div>
+
+        <!-- ⭐ CALENDARIO CENTRADO -->
+        <div id="calendar-container">
+            <div id="calendar"></div>
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const calendarEl = document.getElementById("calendar");
+
+            const calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: "dayGridMonth",
+                locale: "es",
+                headerToolbar: {
+                    left: "prev,next today",
+                    center: "title",
+                    right: "dayGridMonth,timeGridWeek,timeGridDay"
+                },
+                events: "/calendario/eventos/",
+
+                eventClick: function (info) {
+                    if (info.event.url) {
+                        window.location.href = info.event.url;
+                    }
+                }
+            });
+
+            calendar.render();
+        });
+    </script>
+
+</body>
+
+</html>

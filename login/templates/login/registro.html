@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Cliente | Divina Dent</title>
+    <link rel="shortcut icon" href="{% static 'diente.png' %}" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/registro.css' %}">
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-card">
+            <img src="{% static 'img/divinadentcircular.png' %}" alt="Logo Dental" class="logo">
+            <h3>Registro de Cliente</h3>
+
+            {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            <form method="POST" class="register-form" novalidate>
+                {% csrf_token %}
+
+                <!-- Usuario -->
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}">Nombre de usuario</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}
+                        <div class="field-errors">{{ form.username.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Correo -->
+                <div class="form-group">
+                    <label for="{{ form.email.id_for_label }}">Correo electrónico</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}
+                        <div class="field-errors">{{ form.email.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Contraseña -->
+                <div class="form-group">
+                    <label for="{{ form.password1.id_for_label }}">Contraseña</label>
+                    {{ form.password1 }}
+                    <small class="help-short">Debe tener al menos 8 caracteres.</small>
+                    {% if form.password1.errors %}
+                        <div class="field-errors">{{ form.password1.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <!-- Confirmar contraseña -->
+                <div class="form-group">
+                    <label for="{{ form.password2.id_for_label }}">Confirmar contraseña</label>
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}
+                        <div class="field-errors">{{ form.password2.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn-register">Registrarse</button>
+            </form>
+
+            <p class="register-text">
+                ¿Ya tienes cuenta? <a href="{% url 'login_request' %}">Inicia sesión aquí</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

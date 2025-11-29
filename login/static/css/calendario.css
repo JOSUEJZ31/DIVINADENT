@@ -1,0 +1,103 @@
+/* ============================
+   CALENDARIO DIVINA DENT
+============================ */
+
+:root {
+    --color-primario-oscuro: #6A003A;
+    --color-fondo-tarjeta: #FAD0DD;
+    --color-fondo-caja: #EBC8E1;
+    --color-fondo-boton: #F8B0C8;
+    --color-blanco: #ffffff;
+}
+
+/* 🔥 Scroll global */
+body {
+    overflow-y: auto !important;
+    height: auto !important;
+}
+
+/* MAIN CONTENT (sidebar + contenido) */
+.main-content {
+    margin-left: 250px !important;
+    width: calc(100% - 250px) !important;
+    padding: 20px !important;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* ⭐ CENTRA TODO EL CONTENIDO */
+}
+
+/* ⭐ CONTENEDOR DEL CALENDARIO CENTRADO */
+#calendar-container {
+    background: var(--color-fondo-tarjeta);
+    padding: 25px;
+    border-radius: 18px;
+
+    width: 95%;
+    max-width: 1400px;
+    min-width: 900px;
+
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.12);
+
+    margin: 0 auto !important;        /* ⭐ CENTRADO HORIZONTAL */
+    display: flex;
+    justify-content: center;          /* ⭐ CENTRAR EL CALENDARIO DENTRO */
+}
+
+/* Calendario */
+#calendar {
+    width: 100%;
+    height: auto;
+    margin: 0 auto !important;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Título */
+.fc-toolbar-title {
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: var(--color-primario-oscuro);
+}
+
+/* Botones */
+.fc-button {
+    background: var(--color-fondo-boton) !important;
+    border: none !important;
+    color: var(--color-primario-oscuro) !important;
+    padding: 8px 16px !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+.fc-button:hover {
+    filter: brightness(0.9);
+}
+
+/* Celdas */
+.fc-daygrid-day {
+    background: var(--color-fondo-caja);
+}
+
+.fc-daygrid-day-frame {
+    border: 1px solid rgba(0,0,0,0.05) !important;
+}
+
+/* Eventos */
+.fc-event {
+    background: var(--color-primario-oscuro) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    padding: 4px 6px !important;
+    color: var(--color-blanco) !important;
+    font-weight: 600 !important;
+}
+
+.fc-event:hover {
+    cursor: pointer;
+    filter: brightness(1.1);
+}
+
+/* Ajuste título */
+.main-content h1 {
+    margin-top: -15px !important;
+}

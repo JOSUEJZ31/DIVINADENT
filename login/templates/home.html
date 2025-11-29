@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenida | Consultorio Odontológico Divina Dent</title>
+    
+    <link rel="shortcut icon" href="{% static 'diente.png' %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="welcome-container">
+        <div class="welcome-card">
+            
+            <div class="card-header">
+                <span class="icon-text">
+                    <img src="{% static 'img/logodivinadent.png' %}" alt="Logo Dental" class="header-icon">
+                </span>
+                <span class="icon-text"
+                    <i class="far fa-clock"></i> <span id="current-time">15:25</span>
+                </span>
+                <span class="icon-text">
+                    <i class="fas fa-calendar-alt"></i> <span id="current-date">NOV. 23, 2025</span>
+                </span>
+            </div>
+
+            <div class="title-area">
+                <h1>Consultorio</h1>
+                <h2>Odontológico</h2>
+                <h2>Divina Dent</h2>
+            </div>
+            
+            <div class="message-area">
+                <h3>Bienvenido/a!</h3>
+                <p>Por favor, haz clic en el botón de abajo para iniciar sesión y acceder a las herramientas de administración del consultorio.</p>
+            </div>
+            
+            <div class="botones">
+                <!-- Cambié 'login' por 'login_request' que es el nombre correcto en urls.py -->
+                <a href="{% url 'login_request' %}" class="btn-bienvenida">
+                    INICIAR SESIÓN <i class="fas fa-lock"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const timeOptions = { hour: '2-digit', minute: '2-digit', hour12: false };
+            const dateOptions = { month: 'short', day: '2-digit', year: 'numeric' };
+
+            document.getElementById('current-time').textContent = now.toLocaleTimeString('es-ES', timeOptions).replace('.', ':');
+            document.getElementById('current-date').textContent = now.toLocaleDateString('es-ES', dateOptions).toUpperCase().replace('.', '').replace(',', '');
+        }
+        updateDateTime();
+        setInterval(updateDateTime, 60000);
+    </script>
+</body>
+</html>

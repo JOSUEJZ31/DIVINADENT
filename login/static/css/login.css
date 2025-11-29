@@ -1,0 +1,149 @@
+/* ======== VARIABLES DE COLOR - TEMA 'DIVINA DENT' ======== */
+:root {
+    --color-primario-oscuro: #6A003A;
+    --color-fondo-tarjeta: #FAD0DD;
+    --color-fondo-caja: #EBC8E1;
+    --color-fondo-boton: #F8B0C8;
+    --color-fondo-claro: #fce4ec;
+    --color-fondo-oscuro: #f3e5f5;
+    --color-blanco: #ffffff;
+    --fuente-principal: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: var(--fuente-principal);
+    background: linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.5)), 
+                url("../img/odontologas.png") no-repeat center center;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.login-container {
+    width: 100%;
+    max-width: 550px;
+}
+
+.login-card {
+    background-color: var(--color-fondo-tarjeta);
+    border-radius: 25px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    padding: 3rem 2.5rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.logo {
+    width: 200px;
+    margin-bottom: 10px;
+    filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.2));
+}
+
+.login-card h1, .login-card h2, .login-card h3 {
+    margin: 5px 0;
+    color: var(--color-primario-oscuro);
+}
+
+.login-card h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.login-card h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.login-card h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 25px;
+    color: #8b004e;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 10rem;
+}
+
+label {
+    display: block;
+    color: var(--color-primario-oscuro);
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 90%;
+    padding: 12px 15px;
+    border: 2px solid var(--color-fondo-caja);
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: var(--color-blanco);
+}
+
+input:focus {
+    border-color: var(--color-primario-oscuro);
+    box-shadow: 0 0 8px rgba(106,0,58,0.3);
+    outline: none;
+}
+
+.btn-login {
+    width: 100%;
+    background-color: var(--color-fondo-boton);
+    color: var(--color-blanco);
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-login:hover {
+    background-color: var(--color-primario-oscuro);
+    transform: translateY(-2px);
+}
+
+.messages {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1rem;
+}
+
+.messages li {
+    background-color: #ffd6e0;
+    color: #6A003A;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    font-weight: 500;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.register-text {
+    margin-top: 20px;
+    font-size: 0.95rem;
+}
+
+.register-text a {
+    color: var(--color-primario-oscuro);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-text a:hover {
+    text-decoration: underline;
+}
+

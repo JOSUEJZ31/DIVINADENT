@@ -1,0 +1,155 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Paciente - Divina Dent</title>
+    <link rel="stylesheet" href="{% static 'css/citas.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+
+        <div class="sidebar">
+        <h2>🦷 Divina Dent</h2>
+        <a href="{% url 'panel' %}">🏠 Inicio</a>
+        <a href="{% url 'reserva' %}" >📅 Reservar Cita</a>
+        <a href="{% url 'calendario' %}">📆 Calendario</a>
+        <a href="{% url 'citas_list' %}">📑 Lista de Citas</a>
+        <a href="{% url 'medico' %}">🩺 Médicos</a>
+        <a href="{% url 'paciente' %}"class="active">👤 Pacientes</a>
+        <a href="{% url 'mensajes' %}">💬 Mensajes</a>
+        <a href="{% url 'configuracion' %}">⚙️ Configuración</a>
+        <a href="{% url 'logout' %}">🚪 Cerrar sesión</a>
+    </div>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <div class="user-menu" id="userMenu" onclick="toggleDropdown()">
+            <img src="{% static 'img/user_icon.png' %}" alt="Usuario" class="user-icon">
+            <span class="username">{{ user.username }}</span>
+
+            <div class="dropdown" id="dropdownMenu">
+                <a href="{% url 'perfil' %}">👁️ Ver Perfil</a>
+                <a href="{% url 'logout' %}">🚪 Cerrar Sesión</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <div class="main-content">
+        <h1>Registrar Paciente</h1>
+
+        <div class="card">
+
+            {% if messages %}
+                {% for msg in messages %}
+                    <div style="
+                        padding: 12px;
+                        border-radius: 5px;
+                        background-color: #ffe0e0;
+                        color: #b30000;
+                        font-weight: bold;
+                        text-align: center;
+                        margin-bottom: 20px;
+                    ">
+                        {{ msg }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-columns">
+
+                    <!-- COLUMNA IZQUIERDA -->
+                    <div class="form-column">
+                        <h3>Datos del Paciente</h3>
+
+                        <div class="form-group">
+                            <label>Nombres</label>
+                            <input type="text" name="nombres" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Apellidos</label>
+                            <input type="text" name="apellidos" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>DNI</label>
+                            <input type="text" name="dni" maxlength="8" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Celular</label>
+                            <input type="text" name="celular" maxlength="9">
+                        </div>
+                    </div>
+
+                    <!-- COLUMNA DERECHA -->
+                    <div class="form-column">
+                        <h3>Información Adicional</h3>
+
+                        <div class="form-group">
+                            <label>Fecha de nacimiento</label>
+                            <input type="date" name="fecha_nacimiento">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Dirección</label>
+                            <input type="text" name="direccion">
+                        </div>
+
+                        <div style="display:flex; gap: 15px; margin-top: 20px;">
+
+                            <button type="submit" class="action-btn save">
+                                <svg viewBox="0 0 24 24" width="20" height="20">
+                                    <path fill="currentColor" d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7l-4-4zM7 19v-8h10v8H7zm8-13H6V5h9v1z"/>
+                                </svg>
+                                Registrar Paciente
+                            </button>
+
+                            <button type="button" class="action-btn clear" onclick="clearForm(this.form)">
+                                <svg viewBox="0 0 24 24" width="20" height="20">
+                                    <path fill="currentColor" d="M7 21h2l9-9-2-2L7 19v2zm13-14l-4-4-3 3 4 4 3-3zM2 20l5-5"/>
+                                </svg>
+                                Limpiar
+                            </button>
+
+                            <a href="{% url 'paciente' %}" class="action-btn back">
+                                <svg viewBox="0 0 24 24" width="20" height="20">
+                                    <path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                                </svg>
+                                Volver
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleDropdown() {
+            const d = document.getElementById("dropdownMenu");
+            d.style.display = (d.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        window.onclick = function(event) {
+            const userMenu = document.getElementById('userMenu');
+            const dropdown = document.getElementById('dropdownMenu');
+            if (!userMenu.contains(event.target)) dropdown.style.display = 'none';
+        }
+
+        function clearForm(form) {
+            form.reset();
+        }
+    </script>
+
+</body>
+</html>

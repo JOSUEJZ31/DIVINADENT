@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Principal - Divina Dent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/panel.css' %}">
+</head>
+<body>
+
+        <div class="sidebar">
+        <h2>🦷 Divina Dent</h2>
+        <a href="{% url 'panel' %}"class="active">🏠 Inicio</a>
+        <a href="{% url 'reserva' %}" >📅 Reservar Cita</a>
+        <a href="{% url 'calendario' %}">📆 Calendario</a>
+        <a href="{% url 'citas_list' %}">📑 Lista de Citas</a>
+        <a href="{% url 'medico' %}">🩺 Médicos</a>
+        <a href="{% url 'paciente' %}">👤 Pacientes</a>
+        <a href="{% url 'mensajes' %}">💬 Mensajes</a>
+        <a href="{% url 'configuracion' %}">⚙️ Configuración</a>
+        <a href="{% url 'logout' %}">🚪 Cerrar sesión</a>
+    </div>
+
+
+    <!-- ======== BARRA SUPERIOR ======== -->
+    <header class="topbar">
+        <div class="user-menu" id="userMenu">
+            <img src="{% if user.profile.profile_image %}
+             {{ user.profile.profile_image.url }}
+         {% else %}
+             {% static 'img/user_icon.png' %}
+         {% endif %}"
+     alt="Usuario"  
+     class="user-icon">
+
+            <span class="username">{{ user.username }}</span>
+            <div class="dropdown" id="dropdownMenu">
+                <a href="{% url 'perfil' %}">👁️ Ver Perfil</a>
+                <a href="{% url 'logout' %}">🚪 Cerrar Sesión</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ✔️ AGREGA LAS TARJETAS AQUÍ -->
+<div class="main-content">
+
+    <h1>Bienvenido al Panel</h1>
+
+    <div class="dashboard-cards">
+
+        <div class="stat-card">
+            <p class="stat-title">Pacientes Registrados</p>
+            <h2 class="stat-number">{{ total_pacientes }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p class="stat-title">Citas Hoy</p>
+            <h2 class="stat-number">{{ citas_hoy }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p class="stat-title">En Espera</p>
+            <h2 class="stat-number">{{ en_espera }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p class="stat-title">Atendidas</p>
+            <h2 class="stat-number">{{ atendidas }}</h2>
+        </div>
+
+    </div>
+
+</div>

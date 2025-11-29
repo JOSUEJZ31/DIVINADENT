@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacientes Registrados - Divina Dent</title>
+    <link rel="stylesheet" href="{% static 'css/paciente.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+        <div class="sidebar">
+        <h2>🦷 Divina Dent</h2>
+        <a href="{% url 'panel' %}">🏠 Inicio</a>
+        <a href="{% url 'reserva' %}" >📅 Reservar Cita</a>
+        <a href="{% url 'calendario' %}">📆 Calendario</a>
+        <a href="{% url 'citas_list' %}">📑 Lista de Citas</a>
+        <a href="{% url 'medico' %}">🩺 Médicos</a>
+        <a href="{% url 'paciente' %}"class="active">👤 Pacientes</a>
+        <a href="{% url 'mensajes' %}">💬 Mensajes</a>
+        <a href="{% url 'configuracion' %}">⚙️ Configuración</a>
+        <a href="{% url 'logout' %}">🚪 Cerrar sesión</a>
+    </div>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <div class="user-menu" id="userMenu" onclick="toggleDropdown()">
+            <img src="{% static 'img/user_icon.png' %}" alt="Usuario" class="user-icon">
+            <span class="username">{{ user.username }}</span>
+            <div class="dropdown" id="dropdownMenu">
+                <a href="{% url 'perfil' %}">👁️ Ver Perfil</a>
+                <a href="{% url 'logout' %}">🚪 Cerrar Sesión</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <div class="main-content">
+        <h1>Pacientes Registrados</h1>
+
+        <!-- BARRA DE ACCIONES -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+
+            <!-- BUSCADOR -->
+            <form method="get" style="display: flex; gap: 10px;">
+                <input type="text" name="buscar" placeholder="Buscar paciente..." 
+                    value="{{ buscar }}"
+                    style="padding: 10px; border-radius: 8px; border: 1px solid #ccc; width: 250px;">
+                <button type="submit" 
+                        style="padding: 10px 20px; background-color: #a83279; color: white; 
+                        border: none; border-radius: 8px; cursor: pointer;">
+                    Buscar
+                </button>
+            </form>
+
+            <!-- BOTÓN REGISTRAR PACIENTE -->
+            <a href="{% url 'registro_paciente' %}" 
+            style="padding: 10px 20px; background-color: #4CAF50; color: white; 
+                border-radius: 8px; text-decoration: none;">
+                ➕ Registrar Paciente
+            </a>
+        </div>
+
+        <!-- TABLA -->
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>
+                            Paciente
+                            <a href="?orden=nombre_completo{% if buscar %}&buscar={{ buscar }}{% endif %}" 
+                            style="text-decoration:none; margin-left:5px; font-weight:bold;">↕</a>
+                        </th>
+
+                        <th>
+                            DNI
+                            <a href="?orden=dni{% if buscar %}&buscar={{ buscar }}{% endif %}" 
+                               style="text-decoration:none; margin-left:5px; font-weight:bold;">↕</a>
+                        </th>
+
+                        <th>
+                            Dirección
+                            <a href="?orden=direccion{% if buscar %}&buscar={{ buscar }}{% endif %}" 
+                               style="text-decoration:none; margin-left:5px; font-weight:bold;">↕</a>
+                        </th>
+
+                        <th>
+                            Celular
+                            <a href="?orden=celular{% if buscar %}&buscar={{ buscar }}{% endif %}" 
+                               style="text-decoration:none; margin-left:5px; font-weight:bold;">↕</a>
+                        </th>
+                        <th>Editar</th>
+                        <th>Eliminar</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for p in pacientes %}
+                    <tr>
+                        <td>{{ p.nombres }} {{ p.apellidos }}</td>
+                        <td>{{ p.dni }}</td>
+                        <td>{{ p.direccion }}</td>
+                        <td>{{ p.celular }}</td>
+
+                        <!-- EDITAR PACIENTE -->
+                        <td>
+                            <a href="{% url 'editar_paciente' p.id %}"
+                               style="padding: 6px 12px; background-color: #e68a00; 
+                               color: white; border-radius: 6px; text-decoration: none;">
+                                ✏️ Editar
+                            </a>
+                        </td>
+                        <!-- ELIMINAR PACIENTE -->
+                        <td>
+                            <a href="{% url 'eliminar_paciente' p.id %}"
+                            onclick="return confirm('¿Estás seguro de eliminar este paciente? Esta acción es irreversible.');"
+                            style="padding: 6px 12px; background-color: #d9534f; 
+                            color: white; border-radius: 6px; text-decoration: none;">
+                                🗑️ Eliminar
+                            </a>
+                        </td>
+
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" style="text-align:center;">No hay pacientes registrados.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleDropdown() {
+            const d = document.getElementById("dropdownMenu");
+            d.style.display = (d.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        window.addEventListener('click', function(event) {
+            const userMenu = document.getElementById('userMenu');
+            const dropdown = document.getElementById('dropdownMenu');
+            if (!userMenu.contains(event.target)) {
+                dropdown.style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>

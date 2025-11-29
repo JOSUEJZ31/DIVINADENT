@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Divina Dent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/panel.css' %}">
+    <style>
+        .perfil-card {
+            background: var(--color-fondo-tarjeta);
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 550px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .perfil-foto {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--color-primario-oscuro);
+            margin-bottom: 15px;
+        }
+
+        .btn-guardar {
+            padding: 12px 20px;
+            background: var(--color-primario-oscuro);
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-guardar:hover {
+            background: #b30059;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+        <div class="sidebar">
+        <h2>🦷 Divina Dent</h2>
+        <a href="{% url 'panel' %}"class="active">🏠 Inicio</a>
+        <a href="{% url 'reserva' %}" >📅 Reservar Cita</a>
+        <a href="{% url 'calendario' %}">📆 Calendario</a>
+        <a href="{% url 'citas_list' %}">📑 Lista de Citas</a>
+        <a href="{% url 'medico' %}">🩺 Médicos</a>
+        <a href="{% url 'paciente' %}">👤 Pacientes</a>
+        <a href="{% url 'mensajes' %}">💬 Mensajes</a>
+        <a href="{% url 'configuracion' %}">⚙️ Configuración</a>
+        <a href="{% url 'logout' %}">🚪 Cerrar sesión</a>
+    </div>
+
+    <!-- ================= TOPBAR ================= -->
+    <header class="topbar">
+        <div class="user-menu" id="userMenu">
+            <img src="{% if user.profile.profile_image %}{{ user.profile.profile_image.url }}{% else %}{% static 'img/user_icon.png' %}{% endif %}" 
+                 class="user-icon" alt="Usuario">
+            <span class="username">{{ user.username }}</span>
+
+            <div class="dropdown" id="dropdownMenu">
+                <a href="{% url 'perfil' %}">👁️ Ver Perfil</a>
+                <a href="{% url 'logout' %}">🚪 Cerrar Sesión</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= CONTENIDO ================= -->
+    <div class="main-content">
+        <h1>Mi Perfil</h1>
+
+        <div class="perfil-card">
+            <center>
+                <img class="perfil-foto" 
+                     src="{% if user.profile.profile_image %}{{ user.profile.profile_image.url }}{% else %}{% static 'img/user_icon.png' %}{% endif %}">
+            </center>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <h3 style="color: var(--color-primario-oscuro);">Actualizar Foto</h3>
+                {{ foto_form.profile_image }}
+
+                <br><br>
+
+                <h3 style="color: var(--color-primario-oscuro);">Datos del Usuario</h3>
+
+                <label>Usuario:</label>
+                {{ form.username }}
+
+                <br><br>
+
+                <label>Email:</label>
+                {{ form.email }}
+
+                <br><br>
+
+                <button type="submit" class="btn-guardar">Guardar Cambios</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= SCRIPT PARA DROPDOWN ================= -->
+    <script>
+        const userMenu = document.getElementById('userMenu');
+        const dropdown = document.getElementById('dropdownMenu');
+
+        userMenu.addEventListener('click', function (e) {
+            e.stopPropagation();
+            dropdown.classList.toggle('show');
+        });
+
+        document.addEventListener('click', function () {
+            dropdown.classList.remove('show');
+        });
+    </script>
+
+</body>
+</html>

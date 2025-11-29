@@ -1,0 +1,180 @@
+/* ======== VARIABLES DE COLOR - DIVINA DENT ======== */
+:root {
+    --color-primario-oscuro: #6A003A;
+    --color-fondo-tarjeta: #FAD0DD;
+    --color-fondo-caja: #EBC8E1;
+    --color-fondo-boton: #F8B0C8;
+    --color-blanco: #ffffff;
+}
+
+/* ======== FONDO GENERAL ======== */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)),
+                url("../img/home.png") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* ======== SIDEBAR ======== */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, var(--color-primario-oscuro), #b30059);
+    color: var(--color-blanco);
+    display: flex;
+    flex-direction: column;
+    padding: 25px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    box-shadow: 2px 0 15px rgba(0, 0, 0, 0.25);
+    z-index: 50;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+/* enlaces menu */
+.sidebar a {
+    text-decoration: none;
+    color: var(--color-blanco);
+    padding: 15px 25px;
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255, 255, 255, 0.12);
+    border-left: 5px solid var(--color-fondo-boton);
+    font-weight: 600;
+}
+
+/* ======== TOPBAR ======== */
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 250px;
+    right: 0;
+    height: 60px;
+    background: var(--color-fondo-caja);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 45;
+}
+
+/* ======== CONTENIDO PRINCIPAL ======== */
+.main-content {
+    margin-left: 250px;
+    padding: 40px;
+    margin-top: 80px; /* 🔥 topbar + margen */
+}
+
+/* ======== CONTENEDOR CENTRAL ======== */
+.container-dd {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ======== TARJETAS ======== */
+.card-dd {
+    width: 100%;
+    background: var(--color-fondo-tarjeta);
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    margin-top: 25px;
+    box-sizing: border-box;
+}
+
+/* FORMULARIO */
+.input-dd {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 18px 0;
+    border-radius: 12px;
+    border: none;
+    background: var(--color-fondo-caja);
+}
+
+/* BOTÓN */
+.btn-dd {
+    width: 100%;
+    padding: 14px;
+    background: var(--color-primario-oscuro);
+    color: var(--color-blanco);
+    font-weight: 700;
+    border-radius: 12px;
+}
+
+/* ======== TABLAS ======== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid var(--color-fondo-caja);
+    text-align: center;
+}
+
+th {
+    background-color: var(--color-fondo-tarjeta);
+    color: var(--color-primario-oscuro);
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: var(--color-fondo-caja);
+}
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 200px;
+    }
+
+    .topbar {
+        left: 200px;
+    }
+
+    .main-content {
+        margin-left: 200px;
+        margin-top: 80px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .topbar {
+        left: 0;
+    }
+
+    .main-content {
+        margin-left: 0;
+        margin-top: 90px;
+    }
+}
